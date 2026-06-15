@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數位時鐘</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    /* 深色圖樣背景 */
+    background:
+        radial-gradient(circle at 20% 20%, #333 0%, transparent 20%),
+        radial-gradient(circle at 80% 80%, #222 0%, transparent 20%),
+        linear-gradient(135deg,#111,#000);
+
+    font-family: "Courier New", monospace;
+}
+
+#clock{
+    font-size:120px;
+    font-weight:bold;
+    color:#00ff66;   /* 時鐘顏色 */
+    text-shadow:
+        0 0 10px #00ff66,
+        0 0 20px #00ff66,
+        0 0 40px #00ff66;
+}
+
+#quote{
+    margin-top:30px;
+    font-size:28px;
+    color:white;
+    text-align:center;
+    max-width:800px;
+    padding:0 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="clock">00:00:00</div>
+<div id="quote"></div>
+
+<script>
+// 勵志語錄
+const quotes = [
+    "今天的努力，是明天的實力。",
+    "每一次嘗試都比放棄更接近成功。",
+    "相信自己，你比想像中更強大。",
+    "成功來自持續不斷的小進步。",
+    "不要等待機會，創造機會。",
+    "困難是成長最好的老師。",
+    "堅持下去，驚喜就在前方。"
+];
+
+// 更新時鐘
+function updateClock(){
+    const now = new Date();
+
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+
+    document.getElementById("clock").textContent =
+        `${h}:${m}:${s}`;
+}
+
+// 隨機語錄
+function randomQuote(){
+    const index = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").textContent =
+        quotes[index];
+}
+
+updateClock();
+randomQuote();
+
+setInterval(updateClock,1000);
+setInterval(randomQuote,60000);
+</script>
+
+</body>
+</html>
